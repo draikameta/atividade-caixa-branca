@@ -77,7 +77,7 @@ Convenção: instância nova em todos os casos, salvo indicação contrária. Pa
 | CT26 | laço múltiplo/C1 | [100,-20],PIX,false,1 | nova | rejeitar | true/100 | true/100.0 / FALHOU ; IllegalArgumentException/0.0 / PASSOU |
 | CT27 | laço múltiplo/C1 | [MAX_VALUE,MAX_VALUE],PIX,false,1 | nova | rejeitar | true/Infinity | true/Infinity / FALHOU ; IllegalArgumentException/0.0 / PASSOU |
 
-Não há recursos externos neste cenário. O double do CT17 permite testar a decisão de total inválido sem modificar a implementação de processar. As exceções nulas são diretamente induzíveis. A versão revisada, testes, evidências, comparação e conclusão serão acrescentados após a execução.
+Não há recursos externos neste cenário. O double do CT17 permite testar a decisão de total inválido sem modificar a implementação de processar. As exceções nulas são diretamente induzíveis.
 
 ## Instruções de execução
 
@@ -113,6 +113,16 @@ A estrutura de controle mudou: retirou-se o catch vazio e a decisão de aprovaç
 
 ## Evidências e conclusão
 
-Execução efetiva em ambiente Linux com OpenJDK 21.0.12.1: original 14/27 passaram e 13 falharam; revisado 27/27 passaram. Os logs estão em `evidencias/`. CT12 comprova aprovação residual (true/150 no original e IllegalArgumentException/0 no revisado); CT18 e CT27 comprovam rejeição de infinito e estouro; CT24 mostra a diferença de representação decimal, embora ambas as versões passem pela tolerância. CT13 e CT23 passam pelo critério de rejeição mesmo no original, mas o legado não explica o motivo. Os testes não garantem ausência de outros defeitos. Não há dependências externas a simular, exceto o retorno artificial do cálculo em CT17 para induzir o caminho estrutural P5.
+Execução efetiva em ambiente Linux com OpenJDK 21.0.12.1: original 14/27 passaram e 13 falharam; revisado 27/27 passaram. Os mesmos resultados foram reproduzidos localmente no Windows, pelo terminal PowerShell do VS Code. Os logs em `evidencias/` correspondem à reprodução local. CT12 comprova aprovação residual (true/150 no original e IllegalArgumentException/0 no revisado); CT18 e CT27 comprovam rejeição de infinito e estouro; CT24 mostra a diferença de representação decimal, embora ambas as versões passem pela tolerância. CT13 e CT23 passam pelo critério de rejeição mesmo no original, mas o legado não explica o motivo. Os testes não garantem ausência de outros defeitos. Não há dependências externas a simular, exceto o retorno artificial do cálculo em CT17 para induzir o caminho estrutural P5.
 
 Conclui-se que a revisão melhora a confiabilidade, a legibilidade e a validação de entradas, preservando o funcionamento nominal verificado pelos testes. Referências: enunciado e código-base fornecidos pelo docente; API Java (BigDecimal, RoundingMode, Double); Graphviz para geração dos grafos.
+
+### Capturas da execução dos testes
+
+**Código original — 14 testes aprovados e 13 falhas**
+
+![Execução do código original](evidencias/teste-original.png)
+
+**Código revisado — 27 testes aprovados e nenhuma falha**
+
+![Execução do código revisado](evidencias/teste-revisado.png)
