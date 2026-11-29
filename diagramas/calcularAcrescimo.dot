@@ -1,0 +1,36 @@
+digraph G {
+graph [bgcolor="white", pad="0.25", rankdir=TB, label="Grafo de fluxo de controle — calcularAcrescimo", labelloc=t, fontsize=20, fontname="DejaVu Sans"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#F1F5F9", color="#475569"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#475569"];
+n1 [label="1: Entrada", shape=oval, fillcolor="#F1F5F9"];
+n2 [label="2: acrescimo = 0", shape=box, fillcolor="#F1F5F9"];
+n3 [label="3: switch (pagamento)", shape=diamond, fillcolor="#FEF3C7"];
+n4 [label="4: acrescimo = 0 (PIX)", shape=box, fillcolor="#F1F5F9"];
+n5 [label="5: break", shape=box, fillcolor="#F1F5F9"];
+n6 [label="6: parcelas > 1?", shape=diamond, fillcolor="#FEF3C7"];
+n7 [label="7: acrescimo = subtotal * 0.08", shape=box, fillcolor="#F1F5F9"];
+n8 [label="8: acrescimo = subtotal * 0.03", shape=box, fillcolor="#F1F5F9"];
+n9 [label="9: break", shape=box, fillcolor="#F1F5F9"];
+n10 [label="10: acrescimo = 0 (default)", shape=box, fillcolor="#F1F5F9"];
+n11 [label="11: Junção pós-switch", shape=box, fillcolor="#F1F5F9"];
+n12 [label="12: return acrescimo", shape=box, fillcolor="#F1F5F9"];
+n13 [label="13: Saída", shape=oval, fillcolor="#F1F5F9"];
+n14 [label="14: Propaga NullPointerException", shape=box, fillcolor="#F1F5F9"];
+n1 -> n2 [label="E1"];
+n2 -> n3 [label="E2"];
+n3 -> n4 [label="E3 — PIX"];
+n3 -> n6 [label="E4 — CREDITO"];
+n3 -> n10 [label="E5 — outro não nulo"];
+n4 -> n5 [label="E6"];
+n5 -> n11 [label="E7"];
+n6 -> n7 [label="E8 — sim"];
+n6 -> n8 [label="E9 — não"];
+n7 -> n9 [label="E10"];
+n8 -> n9 [label="E11"];
+n9 -> n11 [label="E12"];
+n10 -> n11 [label="E13"];
+n11 -> n12 [label="E14"];
+n12 -> n13 [label="E15"];
+n3 -> n14 [label="E16 — null", style=dashed, color="#B91C1C", fontcolor="#B91C1C"];
+n14 -> n13 [label="E17 — excepcional", style=dashed, color="#B91C1C", fontcolor="#B91C1C"];
+}
